@@ -1,4 +1,6 @@
 
+import Link from "next/link";
+
 export default function Home() {
   const statistics = [
     {
@@ -39,11 +41,22 @@ export default function Home() {
         </div>
 
         <nav className="flex gap-2 overflow-x-auto md:block md:space-y-2">
-          <div className="shrink-0 rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium">
-            Overview
-          </div>
 
-          {["Devices", "Employees", "Software", "Compliance", "Settings"].map(
+          <Link
+            href="/"
+            className="block shrink-0 rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium"
+          >
+            Overview
+          </Link>
+
+          <Link
+            href="/devices"
+            className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
+          >
+            Devices
+          </Link>
+
+          {["Employees", "Software", "Compliance", "Settings"].map(
             (item) => (
               <div
                 key={item}
@@ -53,6 +66,7 @@ export default function Home() {
               </div>
             )
           )}
+
         </nav>
 
         <div className="mt-10 hidden rounded-xl bg-slate-900 p-4 md:block">
@@ -60,7 +74,7 @@ export default function Home() {
             PLATFORM VERSION
           </p>
           <p className="mt-2 text-sm font-semibold">
-            NexFleet V0.1
+            NexFleet V0.2
           </p>
           <p className="mt-1 text-xs text-green-400">
             Development Environment
@@ -100,7 +114,7 @@ export default function Home() {
 
         </header>
 
-        {/* STATISTICS */}
+        {/* STATISTICS CARDS */}
         <section className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
 
           {statistics.map((stat) => (
@@ -133,7 +147,7 @@ export default function Home() {
             </h3>
 
             <p className="mt-1 text-sm text-slate-500">
-              Devices will appear here when connected to NexFleet.
+              Devices will appear here after enrollment.
             </p>
           </div>
 
@@ -152,15 +166,12 @@ export default function Home() {
 
               <tbody>
                 <tr>
-                  <td
-                    colSpan={5}
-                    className="px-6 py-12 text-center"
-                  >
+                  <td colSpan={5} className="px-6 py-12 text-center">
                     <p className="font-medium text-slate-700">
                       No devices connected
                     </p>
                     <p className="mt-2 text-sm text-slate-400">
-                      Device information will appear here after endpoint enrollment.
+                      Device information will appear here after enrollment.
                     </p>
                   </td>
                 </tr>
@@ -189,6 +200,7 @@ export default function Home() {
               <p className="text-sm font-medium text-slate-700">
                 Compliance evaluation pending
               </p>
+
               <p className="mt-2 text-sm text-slate-400">
                 No device security information has been collected yet.
               </p>
@@ -204,15 +216,16 @@ export default function Home() {
             </h3>
 
             <p className="mt-1 text-sm text-slate-500">
-              Latest endpoint and IT management activities.
+              Latest endpoint management activities.
             </p>
 
             <div className="mt-6 rounded-lg bg-slate-50 p-5">
               <p className="text-sm font-medium text-slate-700">
                 No activity recorded
               </p>
+
               <p className="mt-2 text-sm text-slate-400">
-                Activities will appear here when NexFleet starts receiving real data.
+                Activities will appear here when NexFleet receives real data.
               </p>
             </div>
 
@@ -224,7 +237,7 @@ export default function Home() {
         <footer className="mt-10 border-t border-slate-200 py-5 text-center text-xs text-slate-400">
           NexFleet · One Platform. Every Endpoint. Complete Visibility.
           <p className="mt-1">
-            Development Version V0.1
+            Development Version V0.2
           </p>
         </footer>
 
