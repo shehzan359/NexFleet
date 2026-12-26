@@ -1,18 +1,19 @@
 # NexFleet
 
-**One Platform. Every Endpoint. Complete Visibility.**
+### One Platform. Every Endpoint. Complete Visibility.
 
-NexFleet is an Enterprise Endpoint and IT Asset Management Dashboard designed to provide centralized visibility into company devices, employees, software, endpoint health, and IT assets.
+**Enterprise Endpoint & IT Asset Management Dashboard**
 
-## Project Goals
+NexFleet is a practical enterprise IT management platform designed to provide centralized visibility into company devices, employees, software, endpoint health, and IT assets.
 
-- Manage macOS and Windows devices.
-- Maintain centralized IT hardware inventory.
-- Track employee-to-device assignments.
-- Monitor installed software.
-- Track endpoint health and security compliance.
-- Manage IT assets, warranties, and lifecycle.
-- Integrate with FleetDM for endpoint visibility.
+## Project Objectives
+
+- Centralized endpoint inventory
+- Employee and device assignment management
+- Software inventory
+- Device health and security compliance
+- IT asset lifecycle management
+- FleetDM integration
 
 ## Technology Stack
 
@@ -25,20 +26,32 @@ NexFleet is an Enterprise Endpoint and IT Asset Management Dashboard designed to
 
 ## Development Roadmap
 
-| Version | Milestone |
-|---|---|
-| V0 | Project Setup |
-| V0.1 | Dashboard Design |
-| V0.2 | Device Inventory |
-| V0.3 | Employee Management |
-| V0.4 | Software Inventory |
-| V0.5 | Device Health & Compliance |
-| V0.6 | IT Asset Management |
-| V0.7 | Database Integration |
-| V1.0 | FleetDM Integration |
+| Version | Milestone | Status |
+|---|---|---|
+| V0 | Project Foundation | Completed |
+| V0.1 | Dashboard Design | Planned |
+| V0.2 | Device Inventory | Planned |
+| V0.3 | Employee Management | Planned |
+| V0.4 | Software Inventory | Planned |
+| V0.5 | Device Health & Compliance | Planned |
+| V0.6 | IT Asset Management | Planned |
+| V0.7 | Database Integration | Planned |
+| V1.0 | FleetDM Integration | Planned |
+
+## Version Documentation
+
+- [V0 — Project Foundation](docs/versions/V0-project-foundation.md)
+- V0.1 — Dashboard Design (Coming Soon)
+- V0.2 — Device Inventory (Coming Soon)
+- V0.3 — Employee Management (Coming Soon)
+- V0.4 — Software Inventory (Coming Soon)
+- V0.5 — Device Health & Compliance (Coming Soon)
+- V0.6 — IT Asset Management (Coming Soon)
+- V0.7 — Database Integration (Coming Soon)
+- V1.0 — FleetDM Integration (Coming Soon)
 
 ## Project Status
 
 Currently under development.
 
-This project is being developed as a practical enterprise IT endpoint and asset management platform.
+**Build practically. Document everything. Improve continuously.**
