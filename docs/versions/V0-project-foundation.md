@@ -1,44 +1,113 @@
-# NexFleet
+# V0 — Project Foundation
 
-**One Platform. Every Endpoint. Complete Visibility.**
+**Project:** NexFleet  
+**Version:** V0  
+**Milestone:** Project Foundation  
+**Status:** Completed
 
-NexFleet is an Enterprise Endpoint and IT Asset Management Dashboard designed to provide centralized visibility into company devices, employees, software, endpoint health, and IT assets.
+## 1. Objective
 
-## Project Goals
+Establish the foundation for NexFleet by preparing the development environment, installing the required tools, creating the local project directory, initializing Git, and connecting the project to GitHub.
 
-- Manage macOS and Windows devices.
-- Maintain centralized IT hardware inventory.
-- Track employee-to-device assignments.
-- Monitor installed software.
-- Track endpoint health and security compliance.
-- Manage IT assets, warranties, and lifecycle.
-- Integrate with FleetDM for endpoint visibility.
+## 2. Development Environment
 
-## Technology Stack
+**Machine:** MacBook Pro  
+**Architecture:** Apple Silicon (ARM64)  
+**Operating System:** macOS
 
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- PostgreSQL
-- FleetDM
+### Tools and Versions
 
-## Development Roadmap
+| Tool | Installed Version | Purpose |
+|---|---|---|
+| Node.js | v26.15.1 | JavaScript runtime |
+| npm | 11.21.3 | Package manager |
+| Git | 2.50.1 | Version control |
+| Visual Studio Code | 1.151.1 | Code editor |
 
-| Version | Milestone |
+## 3. Local Project Setup
+
+**Project Directory:**
+
+`~/Projects/NexFleet`
+
+### Activities Completed
+
+- Created the NexFleet project directory.
+- Opened the project in Visual Studio Code.
+- Verified the development tools.
+- Initialized a local Git repository.
+- Configured the main branch.
+
+## 4. GitHub Repository Setup
+
+**Repository Name:** NexFleet
+
+**GitHub Owner:** shehzan359
+
+**Repository URL:** https://github.com/shehzan359/NexFleet
+
+### Activities Completed
+
+- Created the remote GitHub repository.
+- Connected the local project to GitHub.
+- Configured the remote as `origin`.
+- Created the initial project commit.
+- Pushed the project to the remote repository.
+
+## 5. Documentation Structure
+
+```text
+NexFleet/
+│
+├── README.md
+│
+└── docs/
+    └── versions/
+        └── V0-project-foundation.md
+```
+
+## 6. Git Commands Practiced
+
+| Command | Purpose |
 |---|---|
-| V0 | Project Setup |
-| V0.1 | Dashboard Design |
-| V0.2 | Device Inventory |
-| V0.3 | Employee Management |
-| V0.4 | Software Inventory |
-| V0.5 | Device Health & Compliance |
-| V0.6 | IT Asset Management |
-| V0.7 | Database Integration |
-| V1.0 | FleetDM Integration |
+| `pwd` | Display current directory |
+| `ls -la` | List files and hidden folders |
+| `mkdir -p` | Create directories |
+| `touch` | Create files |
+| `find` | Explore project files |
+| `git init` | Initialize Git |
+| `git status` | Check repository status |
+| `git add` | Stage changes |
+| `git commit` | Save a version of changes |
+| `git remote -v` | Check GitHub connection |
+| `git push` | Upload commits to GitHub |
+| `git log` | View commit history |
 
-## Project Status
+## 7. Key Learnings
 
-Currently under development.
+- Understanding local project directories.
+- Understanding Git and GitHub.
+- Understanding local and remote repositories.
+- Learning how to stage, commit, and push changes.
+- Understanding Markdown documentation.
+- Organizing project documentation by version.
 
-This project is being developed as a practical enterprise IT endpoint and asset management platform.
+## 8. V0 Completion Summary
+
+The initial NexFleet project foundation has been established.
+
+The development environment is ready, the local Git repository is configured, and the GitHub repository is connected.
+
+Project documentation has been organized into a dedicated version folder.
+
+## 9. Next Milestone
+
+**V0.1 — Dashboard Design**
+
+The next milestone will focus on creating the initial NexFleet dashboard interface, including:
+
+- Application layout
+- Sidebar navigation
+- Top navigation bar
+- Dashboard overview cards
+- Initial user interface structure
