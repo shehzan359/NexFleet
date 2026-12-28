@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 
 export default function Home() {
@@ -57,15 +56,21 @@ export default function Home() {
             Devices
           </Link>
 
-          {/* EMPLOYEES - DIRECT BROWSER NAVIGATION */}
-          <a
+          <Link
             href="/employees"
-            className="block shrink-0 cursor-pointer rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
+            className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
           >
             Employees
-          </a>
+          </Link>
 
-          {["Software", "Compliance", "Settings"].map((item) => (
+          <Link
+            href="/software"
+            className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
+          >
+            Software
+          </Link>
+
+          {["Compliance", "Settings"].map((item) => (
             <div
               key={item}
               className="shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
@@ -82,7 +87,7 @@ export default function Home() {
           </p>
 
           <p className="mt-2 text-sm font-semibold">
-            NexFleet V0.3
+            NexFleet V0.4
           </p>
 
           <p className="mt-1 text-xs text-green-400">
@@ -231,7 +236,7 @@ export default function Home() {
           NexFleet · One Platform. Every Endpoint. Complete Visibility.
 
           <p className="mt-1">
-            Development Version V0.3
+            Development Version V0.4
           </p>
         </footer>
       </main>

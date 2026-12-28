@@ -79,14 +79,23 @@ export default function EmployeesPage() {
             Employees
           </Link>
 
-          {["Software", "Compliance", "Settings"].map((item) => (
-            <div
-              key={item}
-              className="shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300"
-            >
-              {item}
-            </div>
-          ))}
+          <Link
+            href="/software"
+           className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
+           >
+
+           Software 
+          </Link>
+
+          {["Compliance", "Settings"].map((item) => (
+           <div
+           key={item}
+           className="shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
+           >
+            {item}
+           </div>
+           ))}
+
         </nav>
 
         <div className="mt-10 hidden rounded-xl bg-slate-900 p-4 md:block">

@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -24,7 +23,6 @@ type ColumnKey =
   | "status"
   | "lastSeen";
 
-// No devices have been enrolled yet.
 const hosts: Host[] = [];
 
 const columns: { key: ColumnKey; label: string }[] = [
@@ -57,7 +55,6 @@ export default function DevicesPage() {
     selectedColumns.includes(column.key)
   );
 
-  // Filter enrolled hosts using the selected search and filters.
   const filteredHosts = hosts.filter((host) => {
     const searchText = search.toLowerCase();
 
@@ -89,7 +86,6 @@ export default function DevicesPage() {
     setSelectedColumns((current) => {
       if (current.includes(key)) {
         if (current.length === 1) return current;
-
         return current.filter((column) => column !== key);
       }
 
@@ -99,15 +95,11 @@ export default function DevicesPage() {
 
   return (
     <div className="min-h-screen bg-slate-100 md:flex">
-
       {/* SIDEBAR */}
       <aside className="w-full bg-slate-950 p-5 text-white md:min-h-screen md:w-64 md:shrink-0 md:p-6">
-
         <div className="mb-8">
           <Link href="/">
-            <h1 className="text-2xl font-bold tracking-wide">
-              NexFleet
-            </h1>
+            <h1 className="text-2xl font-bold tracking-wide">NexFleet</h1>
           </Link>
 
           <p className="mt-1 text-xs tracking-widest text-slate-400">
@@ -115,8 +107,8 @@ export default function DevicesPage() {
           </p>
         </div>
 
+        {/* NAVIGATION */}
         <nav className="flex gap-2 overflow-x-auto md:block md:space-y-2">
-
           <Link
             href="/"
             className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
@@ -130,59 +122,49 @@ export default function DevicesPage() {
           >
             Devices
           </Link>
+
           <Link
-          href="/employees"
-           className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
+            href="/employees"
+            className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
           >
-           Employees
+            Employees
           </Link>
 
-          {["Software", "Compliance", "Settings"].map((item) => (
-           <div
-           key={item}
-          className="shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
-           >
-           {item}
-           </div>
-           ))}
+          <Link
+            href="/software"
+            className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
+          >
+            Software
+          </Link>
 
+          {["Compliance", "Settings"].map((item) => (
+            <div
+              key={item}
+              className="shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
+            >
+              {item}
+            </div>
+          ))}
         </nav>
-          
+
+        {/* PLATFORM VERSION */}
         <div className="mt-10 hidden rounded-xl bg-slate-900 p-4 md:block">
-
-          <p className="text-xs text-slate-400">
-            PLATFORM VERSION
-          </p>
-
-          <p className="mt-2 text-sm font-semibold">
-            NexFleet V0.2
-          </p>
-
+          <p className="text-xs text-slate-400">PLATFORM VERSION</p>
+          <p className="mt-2 text-sm font-semibold">NexFleet V0.4</p>
           <p className="mt-1 text-xs text-green-400">
             Development Environment
           </p>
-
         </div>
-
       </aside>
 
       {/* MAIN CONTENT */}
       <main className="min-w-0 flex-1 p-5 md:p-8">
-
-        {/* PAGE HEADER */}
         <header className="mb-8">
-
-          <p className="text-sm text-slate-500">
-            Home / Devices
-          </p>
+          <p className="text-sm text-slate-500">Home / Devices</p>
 
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-
             <div>
-              <h2 className="text-3xl font-bold text-slate-900">
-                Hosts
-              </h2>
-
+              <h2 className="text-3xl font-bold text-slate-900">Hosts</h2>
               <p className="mt-2 text-sm text-slate-500">
                 View, search and manage enrolled endpoints.
               </p>
@@ -191,30 +173,22 @@ export default function DevicesPage() {
             <span className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm text-slate-600">
               {hosts.length} hosts enrolled
             </span>
-
           </div>
-
         </header>
 
         {/* HOST INVENTORY */}
         <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-
-          {/* INVENTORY HEADER */}
           <div className="border-b border-slate-200 p-5 md:p-6">
-
             <h3 className="text-lg font-semibold text-slate-900">
               Host inventory
             </h3>
-
             <p className="mt-1 text-sm text-slate-500">
               Search and filter your organization's endpoints.
             </p>
-
           </div>
 
           {/* SEARCH AND FILTERS */}
           <div className="flex flex-col gap-3 border-b border-slate-200 p-5 md:flex-row md:flex-wrap md:items-center">
-
             <input
               type="search"
               value={search}
@@ -246,7 +220,6 @@ export default function DevicesPage() {
 
             {/* COLUMN SELECTOR */}
             <div className="relative">
-
               <button
                 type="button"
                 onClick={() => setColumnsOpen(!columnsOpen)}
@@ -257,9 +230,7 @@ export default function DevicesPage() {
 
               {columnsOpen && (
                 <div className="absolute right-0 z-20 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-4 shadow-lg">
-
                   <div className="mb-3 flex items-center justify-between">
-
                     <p className="text-sm font-semibold text-slate-800">
                       Visible columns
                     </p>
@@ -271,17 +242,14 @@ export default function DevicesPage() {
                     >
                       ✕
                     </button>
-
                   </div>
 
                   <div className="space-y-3">
-
                     {columns.map((column) => (
                       <label
                         key={column.key}
                         className="flex cursor-pointer items-center gap-3 text-sm text-slate-600"
                       >
-
                         <input
                           type="checkbox"
                           checked={selectedColumns.includes(column.key)}
@@ -292,17 +260,12 @@ export default function DevicesPage() {
                           onChange={() => toggleColumn(column.key)}
                           className="h-4 w-4 accent-blue-600"
                         />
-
                         {column.label}
-
                       </label>
                     ))}
-
                   </div>
-
                 </div>
               )}
-
             </div>
 
             {hasFilters && (
@@ -314,16 +277,12 @@ export default function DevicesPage() {
                 Clear filters
               </button>
             )}
-
           </div>
 
           {/* HOST TABLE */}
           <div className="overflow-x-auto">
-
             <table className="w-full text-left text-sm">
-
               <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
-
                 <tr>
                   {visibleColumns.map((column) => (
                     <th
@@ -334,25 +293,20 @@ export default function DevicesPage() {
                     </th>
                   ))}
                 </tr>
-
               </thead>
 
               <tbody>
-
                 {filteredHosts.length > 0 ? (
-
                   filteredHosts.map((host) => (
                     <tr
                       key={host.id}
                       className="border-b border-slate-100 hover:bg-slate-50"
                     >
-
                       {visibleColumns.map((column) => (
                         <td
                           key={column.key}
                           className="whitespace-nowrap px-6 py-4"
                         >
-
                           {column.key === "hostname" ? (
                             <Link
                               href={`/devices/${host.id}`}
@@ -363,23 +317,17 @@ export default function DevicesPage() {
                           ) : (
                             host[column.key]
                           )}
-
                         </td>
                       ))}
-
                     </tr>
                   ))
-
                 ) : (
-
                   <tr>
                     <td
                       colSpan={visibleColumns.length}
                       className="px-6 py-16 text-center"
                     >
-
                       <div className="mx-auto max-w-md">
-
                         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-2xl">
                           💻
                         </div>
@@ -407,44 +355,26 @@ export default function DevicesPage() {
                             Clear search and filters
                           </button>
                         )}
-
                       </div>
-
                     </td>
                   </tr>
-
                 )}
-
               </tbody>
-
             </table>
-
           </div>
 
-          {/* TABLE FOOTER */}
           <div className="border-t border-slate-200 px-6 py-4">
-
             <p className="text-xs text-slate-400">
               Host information will be populated from connected endpoints.
             </p>
-
           </div>
-
         </section>
 
-        {/* FOOTER */}
         <footer className="mt-10 border-t border-slate-200 py-5 text-center text-xs text-slate-400">
-
           NexFleet · One Platform. Every Endpoint. Complete Visibility.
-
-          <p className="mt-1">
-            Development Version V0.2
-          </p>
-
+          <p className="mt-1">Development Version V0.4</p>
         </footer>
-
       </main>
-
     </div>
   );
 }
