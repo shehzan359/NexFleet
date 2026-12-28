@@ -27,24 +27,25 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-slate-100 md:flex">
-
       {/* SIDEBAR */}
       <aside className="w-full bg-slate-950 p-5 text-white md:min-h-screen md:w-64 md:shrink-0 md:p-6">
-
         <div className="mb-6">
-          <h1 className="text-2xl font-bold tracking-wide">
-            NexFleet
-          </h1>
+          <Link href="/">
+            <h1 className="text-2xl font-bold tracking-wide">
+              NexFleet
+            </h1>
+          </Link>
+
           <p className="mt-1 text-xs tracking-widest text-slate-400">
             ENDPOINT MANAGEMENT
           </p>
         </div>
 
+        {/* NAVIGATION */}
         <nav className="flex gap-2 overflow-x-auto md:block md:space-y-2">
-
           <Link
             href="/"
-            className="block shrink-0 rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium"
+            className="block shrink-0 rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium text-white"
           >
             Overview
           </Link>
@@ -56,39 +57,44 @@ export default function Home() {
             Devices
           </Link>
 
-          {["Employees", "Software", "Compliance", "Settings"].map(
-            (item) => (
-              <div
-                key={item}
-                className="shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
-              >
-                {item}
-              </div>
-            )
-          )}
+          {/* EMPLOYEES - DIRECT BROWSER NAVIGATION */}
+          <a
+            href="/employees"
+            className="block shrink-0 cursor-pointer rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
+          >
+            Employees
+          </a>
 
+          {["Software", "Compliance", "Settings"].map((item) => (
+            <div
+              key={item}
+              className="shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
+            >
+              {item}
+            </div>
+          ))}
         </nav>
 
+        {/* PLATFORM VERSION */}
         <div className="mt-10 hidden rounded-xl bg-slate-900 p-4 md:block">
           <p className="text-xs text-slate-400">
             PLATFORM VERSION
           </p>
+
           <p className="mt-2 text-sm font-semibold">
-            NexFleet V0.2
+            NexFleet V0.3
           </p>
+
           <p className="mt-1 text-xs text-green-400">
             Development Environment
           </p>
         </div>
-
       </aside>
 
       {/* MAIN CONTENT */}
       <main className="min-w-0 flex-1 p-5 md:p-8">
-
         {/* HEADER */}
         <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
-
           <div>
             <p className="text-sm text-slate-500">
               Home / Overview
@@ -107,16 +113,15 @@ export default function Home() {
             <p className="text-xs text-slate-400">
               SIGNED IN AS
             </p>
+
             <p className="mt-1 text-sm font-semibold text-slate-800">
               IT Administrator
             </p>
           </div>
-
         </header>
 
         {/* STATISTICS CARDS */}
         <section className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-
           {statistics.map((stat) => (
             <div
               key={stat.title}
@@ -135,12 +140,10 @@ export default function Home() {
               </p>
             </div>
           ))}
-
         </section>
 
         {/* DEVICE INVENTORY */}
         <section className="mb-8 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-
           <div className="border-b border-slate-100 p-6">
             <h3 className="text-lg font-bold text-slate-900">
               Device Inventory
@@ -153,7 +156,6 @@ export default function Home() {
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[700px] text-left text-sm">
-
               <thead className="bg-slate-50 text-xs uppercase text-slate-500">
                 <tr>
                   <th className="px-6 py-4">Device</th>
@@ -170,24 +172,20 @@ export default function Home() {
                     <p className="font-medium text-slate-700">
                       No devices connected
                     </p>
+
                     <p className="mt-2 text-sm text-slate-400">
                       Device information will appear here after enrollment.
                     </p>
                   </td>
                 </tr>
               </tbody>
-
             </table>
           </div>
-
         </section>
 
         {/* BOTTOM PANELS */}
         <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-
-          {/* COMPLIANCE */}
           <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-
             <h3 className="text-lg font-bold text-slate-900">
               Device Compliance
             </h3>
@@ -205,12 +203,9 @@ export default function Home() {
                 No device security information has been collected yet.
               </p>
             </div>
-
           </div>
 
-          {/* RECENT ACTIVITY */}
           <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-
             <h3 className="text-lg font-bold text-slate-900">
               Recent Activity
             </h3>
@@ -228,19 +223,17 @@ export default function Home() {
                 Activities will appear here when NexFleet receives real data.
               </p>
             </div>
-
           </div>
-
         </section>
 
         {/* FOOTER */}
         <footer className="mt-10 border-t border-slate-200 py-5 text-center text-xs text-slate-400">
           NexFleet · One Platform. Every Endpoint. Complete Visibility.
+
           <p className="mt-1">
-            Development Version V0.2
+            Development Version V0.3
           </p>
         </footer>
-
       </main>
     </div>
   );
