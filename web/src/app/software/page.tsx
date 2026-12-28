@@ -66,11 +66,13 @@ export default function SoftwarePage() {
           <Link href="/">
             <h1 className="text-2xl font-bold tracking-wide">NexFleet</h1>
           </Link>
+
           <p className="mt-1 text-xs tracking-widest text-slate-400">
             ENDPOINT MANAGEMENT
           </p>
         </div>
 
+        {/* NAVIGATION */}
         <nav className="flex gap-2 overflow-x-auto md:block md:space-y-2">
           <Link
             href="/"
@@ -100,19 +102,25 @@ export default function SoftwarePage() {
             Software
           </Link>
 
-          {["Compliance", "Settings"].map((item) => (
-            <div
-              key={item}
-              className="shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
-            >
-              {item}
-            </div>
-          ))}
+          <Link
+            href="/compliance"
+            className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
+          >
+            Compliance
+          </Link>
+
+          <Link
+            href="/settings"
+            className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
+          >
+            Settings
+          </Link>
         </nav>
 
+        {/* PLATFORM VERSION */}
         <div className="mt-10 hidden rounded-xl bg-slate-900 p-4 md:block">
           <p className="text-xs text-slate-400">PLATFORM VERSION</p>
-          <p className="mt-2 text-sm font-semibold">NexFleet V0.4</p>
+          <p className="mt-2 text-sm font-semibold">NexFleet V0.5</p>
           <p className="mt-1 text-xs text-green-400">
             Development Environment
           </p>
@@ -140,6 +148,7 @@ export default function SoftwarePage() {
           </div>
         </header>
 
+        {/* SOFTWARE INVENTORY */}
         <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
           <div className="border-b border-slate-200 p-5 md:p-6">
             <h3 className="text-lg font-semibold text-slate-900">
@@ -158,7 +167,7 @@ export default function SoftwarePage() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search software or publisher..."
-              className="min-w-0 flex-1 rounded-lg border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 md:min-w-64"
+              className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 md:min-w-64"
             />
 
             <select
@@ -278,9 +287,10 @@ export default function SoftwarePage() {
           </div>
         </section>
 
+        {/* FOOTER */}
         <footer className="mt-10 border-t border-slate-200 py-5 text-center text-xs text-slate-400">
           NexFleet · One Platform. Every Endpoint. Complete Visibility.
-          <p className="mt-1">Development Version V0.4</p>
+          <p className="mt-1">Development Version V0.5</p>
         </footer>
       </main>
     </div>

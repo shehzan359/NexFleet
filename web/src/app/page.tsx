@@ -70,14 +70,19 @@ export default function Home() {
             Software
           </Link>
 
-          {["Compliance", "Settings"].map((item) => (
-            <div
-              key={item}
-              className="shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
-            >
-              {item}
-            </div>
-          ))}
+          <Link
+            href="/compliance"
+            className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
+          >
+            Compliance
+          </Link>
+
+          <Link
+            href="/settings"
+            className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
+          >
+            Settings
+          </Link>
         </nav>
 
         {/* PLATFORM VERSION */}
@@ -87,7 +92,7 @@ export default function Home() {
           </p>
 
           <p className="mt-2 text-sm font-semibold">
-            NexFleet V0.4
+            NexFleet V0.5
           </p>
 
           <p className="mt-1 text-xs text-green-400">
@@ -236,7 +241,7 @@ export default function Home() {
           NexFleet · One Platform. Every Endpoint. Complete Visibility.
 
           <p className="mt-1">
-            Development Version V0.4
+            Development Version V0.5
           </p>
         </footer>
       </main>
