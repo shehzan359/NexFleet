@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -9,6 +10,8 @@ export default function CompliancePage() {
     { name: "Employees", href: "/employees" },
     { name: "Software", href: "/software" },
     { name: "Compliance", href: "/compliance" },
+    { name: "Assets", href: "/assets" },
+    { name: "Settings", href: "/settings" },
   ];
 
   const checks = [
@@ -54,15 +57,12 @@ export default function CompliancePage() {
               {item.name}
             </Link>
           ))}
-          <div className="rounded-lg px-4 py-3 text-sm text-slate-400">
-            Settings
-          </div>
         </nav>
 
         <div className="border-t border-slate-800 px-6 py-4">
-          <p className="text-xs text-slate-400">NexFleet V0.5</p>
+          <p className="text-xs text-slate-400">NexFleet V0.6</p>
           <p className="mt-1 text-xs text-slate-500">
-            Device Health & Compliance
+            IT Asset Management
           </p>
         </div>
       </aside>

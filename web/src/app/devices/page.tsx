@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -33,6 +34,16 @@ const columns: { key: ColumnKey; label: string }[] = [
   { key: "employee", label: "Assigned Employee" },
   { key: "status", label: "Status" },
   { key: "lastSeen", label: "Last Seen" },
+];
+
+const navigation = [
+  { name: "Overview", href: "/" },
+  { name: "Devices", href: "/devices" },
+  { name: "Employees", href: "/employees" },
+  { name: "Software", href: "/software" },
+  { name: "Compliance", href: "/compliance" },
+  { name: "Assets", href: "/assets" },
+  { name: "Settings", href: "/settings" },
 ];
 
 export default function DevicesPage() {
@@ -109,53 +120,25 @@ export default function DevicesPage() {
 
         {/* NAVIGATION */}
         <nav className="flex gap-2 overflow-x-auto md:block md:space-y-2">
-          <Link
-            href="/"
-            className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
-          >
-            Overview
-          </Link>
-
-          <Link
-            href="/devices"
-            className="block shrink-0 rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium text-white"
-          >
-            Devices
-          </Link>
-
-          <Link
-            href="/employees"
-            className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
-          >
-            Employees
-          </Link>
-
-          <Link
-            href="/software"
-            className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
-          >
-            Software
-          </Link>
-
-          <Link
-            href="/compliance"
-            className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
-          >
-            Compliance
-          </Link>
-
-          <Link
-            href="/settings"
-            className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
-          >
-            Settings
-          </Link>
+          {navigation.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`block shrink-0 rounded-lg px-4 py-3 text-sm ${
+                item.href === "/devices"
+                  ? "bg-blue-600 font-medium text-white"
+                  : "text-slate-300 hover:bg-slate-800"
+              }`}
+            >
+              {item.name}
+            </Link>
+          ))}
         </nav>
 
         {/* PLATFORM VERSION */}
         <div className="mt-10 hidden rounded-xl bg-slate-900 p-4 md:block">
           <p className="text-xs text-slate-400">PLATFORM VERSION</p>
-          <p className="mt-2 text-sm font-semibold">NexFleet V0.5</p>
+          <p className="mt-2 text-sm font-semibold">NexFleet V0.6</p>
           <p className="mt-1 text-xs text-green-400">
             Development Environment
           </p>
@@ -210,6 +193,8 @@ export default function DevicesPage() {
               <option>All platforms</option>
               <option>macOS</option>
               <option>Windows</option>
+              <option>Android</option>
+              <option>iOS</option>
               <option>Linux</option>
             </select>
 
@@ -377,7 +362,7 @@ export default function DevicesPage() {
 
         <footer className="mt-10 border-t border-slate-200 py-5 text-center text-xs text-slate-400">
           NexFleet · One Platform. Every Endpoint. Complete Visibility.
-          <p className="mt-1">Development Version V0.5</p>
+          <p className="mt-1">Development Version V0.6</p>
         </footer>
       </main>
     </div>

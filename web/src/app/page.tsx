@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 
 export default function Home() {
@@ -78,6 +79,13 @@ export default function Home() {
           </Link>
 
           <Link
+            href="/assets"
+            className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
+          >
+            Assets
+          </Link>
+
+          <Link
             href="/settings"
             className="block shrink-0 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
           >
@@ -92,7 +100,7 @@ export default function Home() {
           </p>
 
           <p className="mt-2 text-sm font-semibold">
-            NexFleet V0.5
+            NexFleet V0.6
           </p>
 
           <p className="mt-1 text-xs text-green-400">
@@ -241,7 +249,7 @@ export default function Home() {
           NexFleet · One Platform. Every Endpoint. Complete Visibility.
 
           <p className="mt-1">
-            Development Version V0.5
+            Development Version V0.6
           </p>
         </footer>
       </main>
