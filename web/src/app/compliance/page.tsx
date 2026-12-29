@@ -34,22 +34,27 @@ export default function CompliancePage() {
   ];
 
   return (
-    <div className="flex min-h-screen bg-slate-100 text-slate-900">
-      <aside className="flex w-64 shrink-0 flex-col bg-slate-900 text-white">
-        <div className="border-b border-slate-800 px-6 py-6">
-          <h1 className="text-2xl font-bold tracking-tight">NexFleet</h1>
-          <p className="mt-1 text-xs text-slate-400">
-            Endpoint Management
+    <div className="min-h-screen bg-slate-100 md:flex">
+      {/* SIDEBAR */}
+      <aside className="w-full bg-slate-950 p-5 text-white md:min-h-screen md:w-64 md:shrink-0 md:p-6">
+        <div className="mb-8">
+          <Link href="/">
+            <h1 className="text-2xl font-bold tracking-wide">
+              NexFleet
+            </h1>
+          </Link>
+          <p className="mt-1 text-xs tracking-widest text-slate-400">
+            ENDPOINT MANAGEMENT
           </p>
         </div>
 
-        <nav className="flex-1 space-y-2 px-4 py-6">
+        <nav className="flex gap-2 overflow-x-auto md:block md:space-y-2">
           {navigation.map((item) => (
             <Link
-              key={item.name}
+              key={item.href}
               href={item.href}
-              className={`block rounded-lg px-4 py-3 text-sm ${
-                item.name === "Compliance"
+              className={`block shrink-0 rounded-lg px-4 py-3 text-sm ${
+                item.href === "/compliance"
                   ? "bg-blue-600 font-medium text-white"
                   : "text-slate-300 hover:bg-slate-800"
               }`}
@@ -59,20 +64,27 @@ export default function CompliancePage() {
           ))}
         </nav>
 
-        <div className="border-t border-slate-800 px-6 py-4">
-          <p className="text-xs text-slate-400">NexFleet V0.6</p>
-          <p className="mt-1 text-xs text-slate-500">
-            IT Asset Management
+        {/* PLATFORM VERSION */}
+        <div className="mt-10 hidden rounded-xl bg-slate-900 p-4 md:block">
+          <p className="text-xs text-slate-400">
+            PLATFORM VERSION
+          </p>
+          <p className="mt-2 text-sm font-semibold">
+            NexFleet V0.6
+          </p>
+          <p className="mt-1 text-xs text-green-400">
+            Development Environment
           </p>
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 p-8">
+      {/* MAIN CONTENT */}
+      <main className="min-w-0 flex-1 p-5 md:p-8">
         <header className="mb-8">
           <p className="text-sm text-slate-500">
-            NexFleet / Compliance
+            Home / Compliance
           </p>
-          <h2 className="mt-2 text-3xl font-bold">
+          <h2 className="mt-2 text-3xl font-bold text-slate-900">
             Device Health & Compliance
           </h2>
           <p className="mt-2 text-sm text-slate-500">
@@ -103,10 +115,13 @@ export default function CompliancePage() {
         </section>
 
         <section className="mb-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h3 className="text-lg font-semibold">Compliance Assessment</h3>
+          <h3 className="text-lg font-semibold">
+            Compliance Assessment
+          </h3>
           <p className="mt-2 text-sm text-slate-500">
             No compliance assessment has been performed yet.
           </p>
+
           <div className="mt-5 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
             <p className="font-medium text-slate-700">
               No device health data available
@@ -119,7 +134,9 @@ export default function CompliancePage() {
         </section>
 
         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h3 className="text-lg font-semibold">Security Checks</h3>
+          <h3 className="text-lg font-semibold">
+            Security Checks
+          </h3>
           <p className="mt-1 text-sm text-slate-500">
             Security checks planned for endpoint monitoring.
           </p>
@@ -145,6 +162,11 @@ export default function CompliancePage() {
             ))}
           </div>
         </section>
+
+        <footer className="mt-10 border-t border-slate-200 py-5 text-center text-xs text-slate-400">
+          NexFleet · One Platform. Every Endpoint. Complete Visibility.
+          <p className="mt-1">Development Version V0.6</p>
+        </footer>
       </main>
     </div>
   );

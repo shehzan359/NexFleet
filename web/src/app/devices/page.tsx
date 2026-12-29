@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Host = {
   id: string;
@@ -12,7 +12,14 @@ type Host = {
   serial: string;
   employee: string;
   status: string;
-  lastSeen: string;
+  lastSeen: string | null;
+};
+
+type ApiResponse = {
+  devices?: Host[];
+  count?: number;
+  message?: string;
+  error?: string;
 };
 
 type ColumnKey =
@@ -23,8 +30,6 @@ type ColumnKey =
   | "employee"
   | "status"
   | "lastSeen";
-
-const hosts: Host[] = [];
 
 const columns: { key: ColumnKey; label: string }[] = [
   { key: "hostname", label: "Hostname" },
@@ -46,7 +51,21 @@ const navigation = [
   { name: "Settings", href: "/settings" },
 ];
 
+function formatLastSeen(value: string | null) {
+  if (!value) return "Unavailable";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return value;
+
+  return date.toLocaleString();
+}
+
 export default function DevicesPage() {
+  const [hosts, setHosts] = useState<Host[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
   const [search, setSearch] = useState("");
   const [platform, setPlatform] = useState("All platforms");
   const [status, setStatus] = useState("All statuses");
@@ -56,6 +75,49 @@ export default function DevicesPage() {
   );
 
   const [columnsOpen, setColumnsOpen] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadDevices() {
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await fetch("/api/devices", {
+          cache: "no-store",
+        });
+
+        if (!response.ok) {
+          throw new Error("Unable to load devices from NexFleet API.");
+        }
+
+        const data: ApiResponse = await response.json();
+
+        if (active) {
+          setHosts(Array.isArray(data.devices) ? data.devices : []);
+        }
+      } catch (err) {
+        if (active) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Something went wrong while loading devices."
+          );
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadDevices();
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const hasFilters =
     search !== "" ||
@@ -75,7 +137,9 @@ export default function DevicesPage() {
       host.os,
       host.serial,
       host.employee,
-    ].some((value) => value.toLowerCase().includes(searchText));
+    ].some((value) =>
+      String(value ?? "").toLowerCase().includes(searchText)
+    );
 
     const matchesPlatform =
       platform === "All platforms" || host.platform === platform;
@@ -118,7 +182,6 @@ export default function DevicesPage() {
           </p>
         </div>
 
-        {/* NAVIGATION */}
         <nav className="flex gap-2 overflow-x-auto md:block md:space-y-2">
           {navigation.map((item) => (
             <Link
@@ -135,7 +198,6 @@ export default function DevicesPage() {
           ))}
         </nav>
 
-        {/* PLATFORM VERSION */}
         <div className="mt-10 hidden rounded-xl bg-slate-900 p-4 md:block">
           <p className="text-xs text-slate-400">PLATFORM VERSION</p>
           <p className="mt-2 text-sm font-semibold">NexFleet V0.6</p>
@@ -154,12 +216,12 @@ export default function DevicesPage() {
             <div>
               <h2 className="text-3xl font-bold text-slate-900">Hosts</h2>
               <p className="mt-2 text-sm text-slate-500">
-                View, search and manage enrolled endpoints.
+                View, search and manage discovered endpoints.
               </p>
             </div>
 
             <span className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm text-slate-600">
-              {hosts.length} hosts enrolled
+              {hosts.length} devices found
             </span>
           </div>
         </header>
@@ -204,6 +266,7 @@ export default function DevicesPage() {
               className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 outline-none focus:border-blue-500"
             >
               <option>All statuses</option>
+              <option>Discovered</option>
               <option>Online</option>
               <option>Offline</option>
             </select>
@@ -286,7 +349,28 @@ export default function DevicesPage() {
               </thead>
 
               <tbody>
-                {filteredHosts.length > 0 ? (
+                {loading ? (
+                  <tr>
+                    <td
+                      colSpan={visibleColumns.length}
+                      className="px-6 py-16 text-center text-sm text-slate-500"
+                    >
+                      Loading discovered devices...
+                    </td>
+                  </tr>
+                ) : error ? (
+                  <tr>
+                    <td
+                      colSpan={visibleColumns.length}
+                      className="px-6 py-16 text-center"
+                    >
+                      <p className="font-medium text-red-600">
+                        Unable to load devices
+                      </p>
+                      <p className="mt-2 text-sm text-slate-500">{error}</p>
+                    </td>
+                  </tr>
+                ) : filteredHosts.length > 0 ? (
                   filteredHosts.map((host) => (
                     <tr
                       key={host.id}
@@ -304,8 +388,14 @@ export default function DevicesPage() {
                             >
                               {host.hostname}
                             </Link>
+                          ) : column.key === "lastSeen" ? (
+                            formatLastSeen(host.lastSeen)
+                          ) : column.key === "status" ? (
+                            <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+                              {host.status}
+                            </span>
                           ) : (
-                            host[column.key]
+                            String(host[column.key] ?? "—")
                           )}
                         </td>
                       ))}
@@ -324,16 +414,14 @@ export default function DevicesPage() {
 
                         <h3 className="font-semibold text-slate-800">
                           {hosts.length === 0
-                            ? "No hosts enrolled yet"
-                            : hasFilters
-                              ? "No matching hosts"
-                              : "No hosts available"}
+                            ? "No devices discovered yet"
+                            : "No matching devices"}
                         </h3>
 
                         <p className="mt-2 text-sm text-slate-500">
                           {hosts.length === 0
-                            ? "Once an endpoint is enrolled, its hardware, operating system and check-in information will appear here."
-                            : "No enrolled hosts match your current search or filters."}
+                            ? "Once an endpoint is collected, its hardware and operating system information will appear here."
+                            : "No discovered devices match your current search or filters."}
                         </p>
 
                         {hasFilters && hosts.length > 0 && (
@@ -355,7 +443,7 @@ export default function DevicesPage() {
 
           <div className="border-t border-slate-200 px-6 py-4">
             <p className="text-xs text-slate-400">
-              Host information will be populated from connected endpoints.
+              Device information is loaded from the local NexFleet collector API.
             </p>
           </div>
         </section>
