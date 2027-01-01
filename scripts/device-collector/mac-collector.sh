@@ -295,14 +295,3 @@ print("Device model:", data["device"]["model_name"] or "Unavailable")
 print("macOS version:", data["operating_system"]["version"] or "Unavailable")
 print("\nCollection finished successfully.")
 PY
-python3 -c '
-import json, glob
-f = sorted(glob.glob("scripts/device-collector/output/*.json"))[-1]
-d = json.load(open(f))
-print("DEVICE:", {k:v for k,v in d["device"].items() if k != "serial_number"})
-print("OS:", d["operating_system"])
-print("HARDWARE:", d["hardware"])
-print("STORAGE:", d["storage"])
-print("APPLICATION COUNT:", len(d["applications"]))
-print("BATTERY DATA AVAILABLE:", bool(d["battery"]))
-print("SECURITY:", d["security"])
